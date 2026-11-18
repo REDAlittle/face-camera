@@ -61,6 +61,6 @@ window.FC = {
     'Poudre matifiante, baume à lèvres, peigne',
     'De l’eau, et le téléphone en mode avion',
     'Trois respirations 4-4-6, un sourire, top !',
-    'Mon code FACECAMERA : −20 % sur ma prochaine session GoPod'
+    'Mon code EUPTOUYOU : −20 % sur ma prochaine session GoPod'
   ]
 };

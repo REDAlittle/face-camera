@@ -81,7 +81,7 @@ footer img{height:22px;width:auto}
 
   <div class="promo">
     <p>Participants EupTouYou · <b>−20 % sur votre prochaine session</b><br><span>Indiquez ce code à la réservation.</span></p>
-    <div class="code"><output id="code">FACECAMERA</output><button type="button" id="copy">Copier</button></div>
+    <div class="code"><output id="code">EUPTOUYOU</output><button type="button" id="copy">Copier</button></div>
   </div>
 
   <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=GoPod%20Studios%204%20rue%20Edith%20Piaf%2044800%20Saint-Herblain" target="_blank" rel="noopener"><b>GoPod Studios</b>EupTouYou, bâtiment Asturia<br>4 rue Édith Piaf, 44800 Saint-Herblain<em>Ouvrir l’itinéraire →</em></a>
@@ -93,8 +93,8 @@ footer img{height:22px;width:auto}
   var t = document.getElementById('toast'), tm;
   function toast(m){ t.textContent = m; t.classList.add('on'); clearTimeout(tm); tm = setTimeout(function(){ t.classList.remove('on'); }, 1800); }
   document.getElementById('copy').onclick = function(){
-    var b = this, code = 'FACECAMERA';
-    function ok(){ b.textContent = 'Copié ✓'; toast('Code FACECAMERA copié'); if(navigator.vibrate) navigator.vibrate(15); }
+    var b = this, code = 'EUPTOUYOU';
+    function ok(){ b.textContent = 'Copié ✓'; toast('Code EUPTOUYOU copié'); if(navigator.vibrate) navigator.vibrate(15); }
     (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(ok, function(){
       var ta = document.createElement('textarea'); ta.value = code; ta.setAttribute('readonly',''); ta.style.position='absolute'; ta.style.left='-9999px';
       document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){} ta.remove();
