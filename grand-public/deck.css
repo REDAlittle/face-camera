@@ -701,3 +701,6 @@ body.reticle-on #nav,body.reticle-on #nav *,body.reticle-on .edge{cursor:pointer
 /* grand public : cadrage de la vidéo de couverture sur l'intervenant */
 #cover video,#cover .poster{object-position:100% 30%}
 #cover .focus{left:1335px;top:105px;width:270px;height:330px}
+/* corrections QC grand public */
+.w{padding-top:.14em;margin-top:-.14em}
+#methode .ruler{top:552px}

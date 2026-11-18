@@ -6,4 +6,4 @@
   → onglet « EupTouYou · 26 nov. » de la feuille « Face caméra · Inscriptions »
 - Liens et code FACECAMERA : `grand-public/liens/`
 
-Mêmes commandes que la version Club des Inspirées.
+Commandes : → / Espace : suivant · ← : précédent · F : plein écran · P : vue présentateur · N deux fois : nouvelle salle de vote.
