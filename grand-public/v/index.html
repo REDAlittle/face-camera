@@ -174,15 +174,6 @@ footer img{height:24px}
       });
   }
 
-  // Le prompt CADRE à copier
-  var pp = addTab('prompt','Prompt CADRE');
-  pp.innerHTML = '<p class="q">Votre prompt, prêt à l’emploi</p><p class="hint">Remplacez chaque [crochet] par du concret : un vrai métier, un vrai client.</p><pre>'+esc(FC.prompt).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>')+'</pre><button class="btn" id="copy">Copier le prompt</button><p class="q" style="margin-top:30px;font-size:20px">Puis les 5 relances</p><ol>'+FC.relances.map(function(r){return '<li>« '+esc(r)+' »</li>';}).join('')+'</ol>';
-  pp.querySelector('#copy').onclick = function(){
-    var b=this, t=FC.prompt;
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent='Copié ✓'; toast('Prompt copié dans le presse-papiers'); },function(){
-      var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); b.textContent='Copié ✓';}catch(e){} ta.remove();
-    });
-  };
   // Checklist
   var pc = addTab('checklist','Checklist studio');
   pc.innerHTML = '<p class="q">Avant d’entrer en studio</p><ol class="check">'+FC.checklist.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ol>';

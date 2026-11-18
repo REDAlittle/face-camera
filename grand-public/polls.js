@@ -23,12 +23,6 @@ window.FC = {
       opts: ['VRAI', 'FAUX'],
       labels: ['Vrai', 'Faux'],
       correct: 'FAUX'
-    },
-    battle: {
-      tab: 'Battle',
-      question: 'Quel texte vous donne envie d’appeler ?',
-      opts: ['A', 'B'],
-      labels: ['Prompt A · le réflexe', 'Prompt B · le CADRE']
     }
   },
   prompt: [

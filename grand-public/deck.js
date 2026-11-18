@@ -20,7 +20,7 @@
   var E = 'power4.out';
 
   var CHAPS = ['Ouverture', 'Scène 01 · Le pitch', 'Scène 02 · Voix et regard', 'Scène 03 · Jeu de rôle',
-    'Scène 04 · Script IA', 'Scène 05 · Style', 'Scène 06 · Le studio', 'Clôture · À vous'];
+    'Scène 04 · Script IA', 'Scène 04 · Style', 'Scène 05 · Le studio', 'Clôture · À vous'];
 
   /* ---------- mise à l'échelle ---------- */
   function fit() {
@@ -214,8 +214,8 @@
     enter: function (s) { fry(s, 0, true); fryLoad(s); },
     leave: function (s) { fry(s, 0, true); fryKill(s); }
   };
-  $('#fry .poster').addEventListener('click', function (e) { e.stopPropagation(); if (slides[cur].id === 'fry' && step === 0) next(); });
-  $('#fry .snd').addEventListener('click', function (e) {
+  if (document.getElementById('fry')) $('#fry .poster').addEventListener('click', function (e) { e.stopPropagation(); if (slides[cur].id === 'fry' && step === 0) next(); });
+  if (document.getElementById('fry')) $('#fry .snd').addEventListener('click', function (e) {
     e.stopPropagation();
     if (fryP && fryReady) { fryP.unMute(); fryP.setVolume(100); fryP.playVideo(); }
     this.hidden = true;
