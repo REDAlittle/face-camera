@@ -591,7 +591,8 @@
       var page = el.dataset.qrPage, url = page ? new URL(page, location.href.split('#')[0]).href : voteURL(el.dataset.qr), qr = qrcode(0, 'M'); qr.addData(url); qr.make();
       var n = qr.getModuleCount(), size = +(el.dataset.qrSize || 176), cell = size / n, d = '';
       for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += 'M' + (c * cell).toFixed(2) + ' ' + (r * cell).toFixed(2) + 'h' + cell.toFixed(2) + 'v' + cell.toFixed(2) + 'h-' + cell.toFixed(2) + 'z';
-      var short = url.replace(/^https?:\/\//, '').split('#')[0];
+      var short = url.replace(/^https?:\/\//, '').split('#')[0].replace(/\/$/, '');
+      if (short.length > 30) short = short.split('/')[0].length <= 30 ? short.split('/')[0] + '/…' : '';
       var txt = page ? 'Scannez<b>' + el.dataset.qrLabel + '</b>' + (el.dataset.qrSub ? '<i>' + el.dataset.qrSub + '</i>' : '') + '<small>' + short + '</small>'
         : el.dataset.qrLabel ? 'Scannez<b>' + el.dataset.qrLabel + '</b><small>code ' + room + '</small>'
         : 'Scannez<br>code<b>' + room + '</b><small>' + short + '</small>';
