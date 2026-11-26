@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121014">
+<meta name="robots" content="noindex">
+<title>Premier micro · Votre téléphone</title>
+<style>
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--bg:#121014;--card:#1C191E;--card2:#232026;--ink:#F3F1EE;--mute:#A9A3A6;--dim:#8A8387;--line:rgba(243,241,238,.10);--line2:rgba(243,241,238,.18);--blue:#2F7BF0;--rec:#F0443A;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif}
+body{min-height:100svh;padding:max(26px,calc(env(safe-area-inset-top) + 16px)) 22px calc(28px + env(safe-area-inset-bottom));position:relative}
+.vf{position:fixed;inset:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));pointer-events:none;z-index:0}
+.vf i{position:absolute;width:22px;height:22px;border:2px solid rgba(243,241,238,.55)}
+.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+header,h1,.lead,nav,main,footer,#join{position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.rec{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}
+.rec em{font-style:normal;border:1.5px solid var(--rec);border-radius:4px;padding:2px 7px;background:rgba(240,68,58,.16);display:flex;align-items:center;gap:7px}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--rec);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:44px;font-weight:800;letter-spacing:-.045em;line-height:.95;margin:28px 0 8px}
+h1 span{color:var(--blue)}
+.lead{color:var(--mute);font-size:15px;line-height:1.5;max-width:30em}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:22px -22px 20px;padding:12px 22px;background:linear-gradient(var(--bg) 75%,rgba(18,16,20,0));scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px Poppins;letter-spacing:.04em;padding:11px 16px;border-radius:999px}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.tool{border-color:rgba(47,123,240,.5);color:var(--ink)}
+nav button.tool[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.panel{display:none}.panel.on{display:block;animation:in .5s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.q{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.18}
+.hint{color:var(--mute);font-size:14px;margin-top:8px;line-height:1.5}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts.scale{grid-template-columns:repeat(5,1fr);gap:8px}
+.opt{display:flex;align-items:center;gap:14px;min-height:68px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px Poppins;letter-spacing:-.01em;line-height:1.3;padding:12px 18px;border-radius:16px;text-align:left;transition:transform .15s var(--ease),background .25s,border-color .25s}
+.opt:active{transform:scale(.97)}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(243,241,238,.25);display:grid;place-items:center;font-size:14px}
+.scale .opt{justify-content:center;padding:0;font-size:24px;min-height:64px;border-radius:14px}
+.opt.sel{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,123,240,.22)}.opt.sel b{border-color:#fff;background:#fff;color:var(--blue)}
+.opt .tick{margin-left:auto;flex:none;width:22px;height:22px;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.opt.sel .tick{opacity:1;transform:none}
+.status{min-height:22px;margin-top:16px;font-size:15px;color:var(--mute)}
+.status.ok{color:var(--ink)}.status.err{color:var(--rec)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;min-height:56px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:600 16px Poppins;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.blue{background:var(--blue);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .btn{margin-top:0}
+/* fiche */
+.sec{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.sec:first-of-type{margin-top:8px;border-top:0;padding-top:0}
+.sec h2{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.sec h2 i{font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(47,123,240,.16);color:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.sec .hint{margin-top:6px}
+.fld{display:block;margin-top:14px}
+.fld span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:0 0 7px 2px}
+.fld input,.fld textarea{width:100%;min-height:52px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px Poppins;border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s}
+.fld textarea{min-height:110px;resize:vertical;line-height:1.45}
+.fld input:focus,.fld textarea:focus{border-color:var(--blue)}
+.fld input::placeholder,.fld textarea::placeholder{color:#6E676B}
+.prev{margin-top:16px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:16px;font-size:18px;line-height:1.45;color:var(--mute)}
+.prev b{color:var(--ink);font-weight:600}
+.cnt{font-size:12px;color:var(--dim);text-align:right;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Poppins;padding:11px 15px;border-radius:999px}
+.chips button.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.saved{font-size:12px;color:var(--dim);margin-top:18px;text-align:center}
+/* quiz express */
+.score{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px}
+.score b{font-size:40px;font-weight:800;letter-spacing:-.04em}
+.score span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.xq{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.xq p{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.xq .opts{margin-top:12px;gap:8px}
+.xq .opt{min-height:54px;font-size:16px;font-weight:500}
+.xq .opt.ok{background:rgba(47,123,240,.22);border-color:var(--blue)}
+.xq .opt.ko{background:rgba(240,68,58,.14);border-color:var(--rec);color:#FFB3AD}
+.xq .opt[disabled]{opacity:1}
+.xq .fb{font-size:14px;margin-top:8px;color:var(--mute);min-height:20px}
+/* checklist */
+ol{list-style:none;counter-reset:r;margin-top:16px;display:grid;gap:10px}
+ol li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative;font-size:16px;line-height:1.45;cursor:pointer}
+ol li:before{content:"";position:absolute;left:16px;top:13px;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--mute)}
+ol li.on{color:var(--mute);text-decoration:line-through}
+ol li.on:before{background:var(--blue);border-color:var(--blue)}
+/* grand format */
+#big{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--bg);display:none;flex-direction:column;justify-content:center;padding:40px 28px;font-weight:800;letter-spacing:-.035em;line-height:1.08}
+#big.on{display:flex}
+#big p{font-size:clamp(28px,8.5vw,52px)}
+#big small{display:block;margin-top:28px;font:500 13px Poppins;letter-spacing:.14em;text-transform:uppercase;color:#6E676B}
+/* code de salle */
+.code{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.code input{min-height:72px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 32px Poppins;text-align:center;letter-spacing:.35em;text-transform:uppercase;border-radius:14px;padding:0 16px}
+.code input::placeholder{color:var(--dim);letter-spacing:.2em}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);font:600 15px Poppins;padding:14px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .45s var(--ease);white-space:nowrap}
+#toast.on{transform:translate(-50%,0)}
+#toast.err{background:var(--rec);color:#fff}
+#toast i{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+#toast.err i{background:#fff}
+footer{margin-top:44px;display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:12px}
+footer img{height:24px;opacity:.8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header><span class="rec"><em><i></i>ON AIR</em>Premier micro</span><span id="room"></span></header>
+<h1>Vos réponses,<br><span>en direct.</span></h1>
+<p class="lead" id="lead">Choisissez l'onglet annoncé à l'écran, puis touchez votre réponse. « Ma fiche » garde tout ce que vous écrivez, sur ce téléphone seulement.</p>
+
+<div id="join" hidden>
+  <div class="code"><input id="codeIn" maxlength="6" placeholder="CODE" autocomplete="off" autocapitalize="off"><button class="btn" id="codeBtn">Rejoindre</button></div>
+  <p class="hint">Le code s'affiche à l'écran, à côté du QR code. Sans code, « Ma fiche », le quiz express et la checklist marchent quand même.</p>
+</div>
+
+<nav id="tabs" role="tablist"></nav>
+<main id="panels"></main>
+
+<div id="big" role="dialog" aria-label="Texte en grand"><p id="bigTxt"></p><small>Touchez pour fermer</small></div>
+<div id="toast" role="status" aria-live="polite"><i></i><span></span></div>
+<footer><span>GoPod Studios · Premier micro</span><img src="../media/logo-blanc.png" alt="GoPod"></footer>
+
+<script src="../polls.js?v=20261126a"></script>
+<script>
+(function(){
+  var P = FC.polls, keys = Object.keys(P);
+  var h = location.hash.replace('#','').split('.');
+  var room = (h[0]||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  var start = h[1] || null, startSec = h[2] || null;
+  var LS = { get:function(k,d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set:function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+  var vid = LS.get('pm-voter', null); if(!vid){ vid = Math.random().toString(36).slice(2,10); LS.set('pm-voter', vid); }
+  var toastT; function toast(msg, err){ var t=document.getElementById('toast'); t.querySelector('span').textContent=msg; t.classList.toggle('err',!!err); t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('on');},2600); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var mine = LS.get('pm-mine-'+room, {});
+  var F = LS.get('pm-fiche', {});
+  function saveF(){ LS.set('pm-fiche', F); }
+
+  var tabs = document.getElementById('tabs'), panels = document.getElementById('panels');
+  function addTab(id, label, tool){
+    var b = document.createElement('button'); b.textContent = label; b.setAttribute('role','tab'); b.dataset.id = id; if(tool) b.className='tool';
+    b.onclick = function(){ select(id); history.replaceState(null,'','#'+room+'.'+id); };
+    tabs.appendChild(b);
+    var p = document.createElement('section'); p.className = 'panel'; p.id = 'p-'+id; panels.appendChild(p); return p;
+  }
+  function select(id, sec){
+    [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-selected', b.dataset.id===id); if(b.dataset.id===id) b.scrollIntoView({inline:'center',block:'nearest'}); });
+    [].forEach.call(panels.children,function(p){ p.classList.toggle('on', p.id==='p-'+id); });
+    if(sec){ var el = document.getElementById('s-'+sec); if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); }, 250); }
+  }
+
+  if(!room){
+    document.getElementById('join').hidden = false;
+    document.getElementById('codeBtn').onclick = function(){ var c = document.getElementById('codeIn').value.trim().toLowerCase(); if(c){ location.hash = c; location.reload(); } };
+  } else {
+    document.getElementById('room').textContent = 'Salle ' + room;
+  }
+
+  /* ---------- Ma fiche ---------- */
+  var FORMATS = ['Solo','Interview','Duo','Table ronde','Récit'], RYTHMES = ['Chaque semaine','Toutes les 2 semaines','Chaque mois'];
+  var pf = addTab('fiche','Ma fiche', true);
+  function fld(key, label, ph, area, max){
+    return '<label class="fld"><span>'+esc(label)+'</span>' + (area ? '<textarea data-k="'+key+'" maxlength="'+(max||400)+'" placeholder="'+esc(ph)+'"></textarea>' : '<input data-k="'+key+'" maxlength="'+(max||140)+'" placeholder="'+esc(ph)+'">') + '</label>';
+  }
+  function chips(key, list){ return '<div class="chips" data-chips="'+key+'">' + list.map(function(x){ return '<button type="button" data-v="'+esc(x)+'">'+esc(x)+'</button>'; }).join('') + '</div>'; }
+  pf.innerHTML =
+    '<p class="q">Ma fiche podcast</p><p class="hint">Remplissez au fil du module. Tout reste sur ce téléphone ; copiez votre fiche à la fin.</p>' +
+    '<div class="sec" id="s-auditeur"><h2><i>1</i>Mon auditeur</h2><p class="hint">Une seule personne : celle qui écoutera jusqu’au bout.</p>' +
+      fld('aud_nom','Son prénom et son âge','Claire, 41 ans') + fld('aud_quoi','Ce qu’il ou elle fait','Gérante d’une agence immobilière') +
+      fld('aud_bloque','Ce qui le ou la bloque','Veut se mettre à la vidéo, n’a pas le temps') + fld('aud_ou','Où et quand il ou elle écoute','En voiture, entre deux visites') + '</div>' +
+    '<div class="sec" id="s-phrase"><h2><i>2</i>Ma phrase</h2><p class="hint">Remplissez les trois blancs, puis lisez la phrase à votre binôme.</p>' +
+      fld('qui','Le podcast qui aide… (qui ?)','les jeunes indépendants') + fld('quoi','à… (quel résultat ?)','trouver leurs premiers clients') + fld('angle','avec… (votre angle)','les récits de ceux qui sont passés par là') +
+      '<div class="prev" id="phrasePrev"></div><button type="button" class="btn blue" data-big="phrase">Montrer en grand</button></div>' +
+    '<div class="sec" id="s-choix"><h2><i>3</i>Mes choix</h2><p class="hint">Provisoires, bien sûr. On a le droit de changer d’avis… après l’épisode 4.</p>' +
+      '<label class="fld"><span>Mon format</span></label>' + chips('format', FORMATS) + fld('nom','Mon nom provisoire','Le Labo · le podcast des artisans qui innovent') +
+      '<label class="fld"><span>Mon rythme</span></label>' + chips('rythme', RYTHMES) + '</div>' +
+    '<div class="sec" id="s-accroche"><h2><i>4</i>Mon accroche</h2><p class="hint">Une phrase choc, une question ou un chiffre. Dix secondes à l’oral, pas plus.</p>' +
+      fld('accroche','Ma première phrase au micro','« Et si votre prochain client vous écoutait déjà ? »', true, 220) + '<div class="cnt" id="accCnt"></div><button type="button" class="btn blue" data-big="accroche">Montrer en grand</button></div>' +
+    '<div class="sec" id="s-interview"><h2><i>5</i>L’interview en binôme</h2>' +
+      fld('binome','La phrase de mon binôme que je retiens','Celle qui ferait un bon extrait') + fld('question','Ma meilleure question pendant l’interview','« Racontez-moi le jour où… »') + '</div>' +
+    '<div class="sec" id="s-lance"><h2><i>6</i>Je me lance</h2><p class="hint">Une date et un témoin : les deux meilleurs alliés de la régularité.</p>' +
+      fld('date','Mon premier épisode sort le','Jeudi 15 janvier') + fld('sujet','Mon premier sujet ou mon premier invité','Les 3 erreurs de mes clients au démarrage') + fld('temoin','Je le dis à (quelqu’un qui me relancera)','Mon associé, ma sœur, mon binôme du jour') + '</div>' +
+    '<div class="sec"><div class="row2"><button type="button" class="btn" id="copyF">Copier ma fiche</button><button type="button" class="btn ghost" id="shareF">Partager</button></div><p class="saved">Enregistrée automatiquement sur ce téléphone.</p></div>';
+
+  function phraseTxt(html){
+    var a = F.qui||'', b = F.quoi||'', c = F.angle||'';
+    if(!html) return 'Le podcast qui aide ' + (a||'…') + ' à ' + (b||'…') + ', avec ' + (c||'…') + '.';
+    return 'Le podcast qui aide <b>' + esc(a||'…') + '</b> à <b>' + esc(b||'…') + '</b>, avec <b>' + esc(c||'…') + '</b>.';
+  }
+  function refreshF(){
+    document.getElementById('phrasePrev').innerHTML = phraseTxt(true);
+    var n = (F.accroche||'').length; document.getElementById('accCnt').textContent = n ? n + ' caractères' : '';
+  }
+  [].forEach.call(pf.querySelectorAll('[data-k]'), function(inp){
+    inp.value = F[inp.dataset.k] || '';
+    inp.addEventListener('input', function(){ F[inp.dataset.k] = inp.value; saveF(); refreshF(); });
+  });
+  function setChips(key){ [].forEach.call(pf.querySelectorAll('[data-chips="'+key+'"] button'), function(b){ b.classList.toggle('sel', b.dataset.v === F[key]); }); }
+  [].forEach.call(pf.querySelectorAll('[data-chips]'), function(box){
+    var key = box.dataset.chips; setChips(key);
+    [].forEach.call(box.querySelectorAll('button'), function(b){ b.onclick = function(){ F[key] = F[key]===b.dataset.v ? '' : b.dataset.v; saveF(); setChips(key); }; });
+  });
+  refreshF();
+  var big = document.getElementById('big');
+  [].forEach.call(pf.querySelectorAll('[data-big]'), function(b){ b.onclick = function(){
+    var t = b.dataset.big === 'phrase' ? phraseTxt(false) : (F.accroche||'').trim();
+    if(!t || (b.dataset.big==='phrase' && !(F.qui||F.quoi||F.angle))){ toast('Écrivez d’abord votre texte', true); return; }
+    document.getElementById('bigTxt').textContent = t; big.classList.add('on');
+  }; });
+  big.onclick = function(){ big.classList.remove('on'); };
+  function ficheText(){
+    var L = ['MA FICHE PODCAST · Premier micro (GoPod Studios)', ''];
+    function add(lab, v){ if(v) L.push(lab + ' : ' + v); }
+    add('Mon auditeur', [F.aud_nom, F.aud_quoi].filter(Boolean).join(', ')); add('Ce qui le bloque', F.aud_bloque); add('Où et quand il écoute', F.aud_ou);
+    if(F.qui||F.quoi||F.angle) L.push('Ma phrase : ' + phraseTxt(false));
+    add('Format', F.format); add('Nom provisoire', F.nom); add('Rythme', F.rythme); add('Mon accroche', F.accroche);
+    add('La phrase de mon binôme', F.binome); add('Ma meilleure question', F.question);
+    add('Premier épisode', F.date); add('Premier sujet ou invité', F.sujet); add('Mon témoin', F.temoin);
+    L.push('', 'Avant le studio : ' + FC.checklist.join(' · '));
+    return L.join('\n');
+  }
+  document.getElementById('copyF').onclick = function(){
+    var t = ficheText();
+    function ok(){ toast('Fiche copiée'); }
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(ok, function(){
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='absolute'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){ toast('Copie impossible', true); } document.body.removeChild(ta);
+    });
+  };
+  var sh = document.getElementById('shareF');
+  if(navigator.share) sh.onclick = function(){ navigator.share({ title:'Ma fiche podcast', text: ficheText() }).catch(function(){}); };
+  else sh.onclick = function(){ location.href = 'mailto:?subject=' + encodeURIComponent('Ma fiche podcast') + '&body=' + encodeURIComponent(ficheText()); };
+
+  /* ---------- votes ---------- */
+  keys.forEach(function(k){
+    var c = P[k], p = addTab(k, c.tab);
+    var html = '<p class="q">'+esc(c.question)+'</p>' + (c.hint?'<p class="hint">'+esc(c.hint)+'</p>':'') + '<div class="opts'+(c.scale?' scale':'')+'">';
+    c.opts.forEach(function(o,i){
+      html += '<button class="opt" data-a="'+o+'">' + (c.scale ? esc(o) : '<b>'+esc(o.length>2?o[0]:o)+'</b><span>'+esc(c.labels?c.labels[i]:o)+'</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>') + '</button>';
+    });
+    html += '</div><p class="status" aria-live="polite"></p>';
+    p.innerHTML = html;
+    var st = p.querySelector('.status');
+    function mark(a){ [].forEach.call(p.querySelectorAll('.opt'),function(b){ b.classList.toggle('sel', b.dataset.a===a); }); }
+    if(mine[k]) { mark(mine[k]); st.textContent = 'Votre vote est enregistré.'; st.className='status ok'; }
+    [].forEach.call(p.querySelectorAll('.opt'),function(b){
+      b.onclick = function(){
+        if(!room){ st.textContent = 'Entrez d’abord le code affiché à l’écran.'; st.className='status err'; return; }
+        var a = b.dataset.a; mark(a); if(navigator.vibrate) navigator.vibrate(12);
+        if(k==='fmt' && c.labels){ F.format = c.labels[c.opts.indexOf(a)]; saveF(); setChips('format'); }
+        st.textContent = 'Envoi…'; st.className = 'status';
+        send({q:k,a:a,v:vid}, 0, function(ok, msg){
+          if(ok){ mine[k]=a; LS.set('pm-mine-'+room, mine); st.textContent='Vote envoyé ✓  Vous pouvez encore changer d’avis.'; st.className='status ok'; toast('Vote envoyé · '+(c.scale?a:(c.labels?c.labels[c.opts.indexOf(a)]:a)).slice(0,34)); }
+          else { st.textContent = msg; st.className='status err'; toast(msg.split(' (')[0].split('.')[0], true); }
+        });
+      };
+    });
+  });
+  function send(obj, attempt, cb){
+    fetch(FC.relay + FC.topic(room), {method:'POST', body: JSON.stringify(obj)})
+      .then(function(r){
+        if(r.ok) return cb(true);
+        if(r.status===429 && attempt<4) { cb(false,'Beaucoup de votes en même temps, nouvel essai…'); return setTimeout(function(){ send(obj, attempt+1, cb); }, 2500*(attempt+1)); }
+        cb(false,'Le vote n’est pas passé (erreur '+r.status+'). Touchez à nouveau votre réponse.');
+      })
+      .catch(function(){
+        if(attempt<3) return setTimeout(function(){ send(obj, attempt+1, cb); }, 1500*(attempt+1));
+        cb(false,'Pas de connexion. Vérifiez le réseau puis touchez à nouveau votre réponse.');
+      });
+  }
+
+  /* ---------- quiz express ---------- */
+  var X = LS.get('pm-express', {});
+  var px = addTab('express','Quiz express', true);
+  function score(){ var s = 0; FC.final.forEach(function(q,i){ if(X[i]===q.c) s += 100; }); return s; }
+  px.innerHTML = '<p class="q">Quiz express</p><p class="hint">Cinq questions, deux minutes. 100 points par bonne réponse ; la réponse s’affiche aussitôt.</p>' +
+    '<div class="score"><span>Votre score</span><b id="xScore">0 / 500</b></div>' +
+    FC.final.map(function(q,i){ return '<div class="xq" data-i="'+i+'"><p>'+(i+1)+'. '+esc(q.q)+'</p><div class="opts">' + q.o.map(function(o,j){ return '<button class="opt" data-j="'+j+'"><b>'+'ABC'[j]+'</b><span>'+esc(o)+'</span></button>'; }).join('') + '</div><p class="fb"></p></div>'; }).join('');
+  function paintX(){
+    [].forEach.call(px.querySelectorAll('.xq'), function(box){
+      var i = +box.dataset.i, q = FC.final[i], a = X[i], fb = box.querySelector('.fb');
+      [].forEach.call(box.querySelectorAll('.opt'), function(b){
+        var j = +b.dataset.j; b.classList.toggle('ok', a!==undefined && j===q.c); b.classList.toggle('ko', a!==undefined && j===a && a!==q.c); b.disabled = a!==undefined;
+      });
+      fb.textContent = a===undefined ? '' : (a===q.c ? 'Bonne réponse · +100' : 'Raté : la bonne réponse est en bleu.');
+    });
+    var s = score(), n = Object.keys(X).length;
+    document.getElementById('xScore').textContent = s + ' / 500';
+    if(n===5 && !paintX.done){ paintX.done = true; }
+  }
+  [].forEach.call(px.querySelectorAll('.xq .opt'), function(b){
+    b.onclick = function(){ var i = +b.closest('.xq').dataset.i; if(X[i]!==undefined) return; X[i] = +b.dataset.j; LS.set('pm-express', X); if(navigator.vibrate) navigator.vibrate(12); paintX(); if(Object.keys(X).length===5) toast('Score final : '+score()+' / 500'); };
+  });
+  paintX();
+
+  /* ---------- checklist ---------- */
+  var C = LS.get('pm-check', {});
+  var pc = addTab('checklist','Checklist', true);
+  pc.innerHTML = '<p class="q">Avant d’entrer en studio</p><ol class="check">'+FC.checklist.map(function(r,i){return '<li data-i="'+i+'" class="'+(C[i]?'on':'')+'">'+esc(r)+'</li>';}).join('')+'</ol>';
+  [].forEach.call(pc.querySelectorAll('li'),function(li){ li.onclick=function(){ li.classList.toggle('on'); C[li.dataset.i] = li.classList.contains('on'); LS.set('pm-check', C); }; });
+
+  // l'onglet « Ma fiche » passe en tête de la liste
+  tabs.insertBefore(tabs.querySelector('[data-id="fiche"]'), tabs.firstChild);
+  var ok = start && (P[start] || start==='fiche' || start==='express' || start==='checklist');
+  select(ok ? start : (room ? keys[0] : 'fiche'), startSec);
+})();
+</script>
+</body>
+</html>
